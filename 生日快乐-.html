@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>生日快乐 🎂</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet" />
+<style>
+  :root { color-scheme: dark; }
+  * { -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: 'ZCOOL KuaiLe', 'PingFang SC', system-ui, sans-serif;
+    overflow-x: hidden;
+  }
+  .font-title { font-family: 'Ma Shan Zheng', 'ZCOOL KuaiLe', cursive; }
+
+  /* 渐变文字 */
+  .text-gradient {
+    background: linear-gradient(180deg, #ffffff 0%, #ffe3ef 35%, #ff9ec4 68%, #ff5d8f 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+  }
+  @keyframes glowPulse {
+    0%, 100% { filter: drop-shadow(0 0 14px rgba(255,120,170,.45)); }
+    50%      { filter: drop-shadow(0 0 34px rgba(255,120,170,.85)); }
+  }
+  .title-glow { animation: glowPulse 3.2s ease-in-out infinite; }
+
+  @keyframes popIn {
+    0%   { opacity: 0; transform: scale(.72) translateY(24px); }
+    60%  { opacity: 1; transform: scale(1.06) translateY(0); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+
+  /* ---------- 蜡烛 ---------- */
+  .candle { position: relative; width: 14px; height: 58px; }
+  .candle .wax {
+    position: absolute; bottom: 0; left: 1px; width: 12px; height: 50px;
+    border-radius: 6px 6px 2px 2px;
+    background: repeating-linear-gradient(45deg, #fffafc 0 6px, #ff9ebb 6px 12px);
+    box-shadow: inset -3px 0 6px rgba(0,0,0,.18), 0 2px 6px rgba(0,0,0,.25);
+  }
+  .candle .wick {
+    position: absolute; bottom: 48px; left: 50%; transform: translateX(-50%);
+    width: 2px; height: 9px; border-radius: 2px; background: #3d2b22;
+  }
+  .candle .flame {
+    position: absolute; bottom: 56px; left: 50%;
+    width: 16px; height: 26px;
+    background: radial-gradient(ellipse at 50% 78%, #fffdf0 0%, #ffe066 32%, #ffa41b 62%, #ff5e00 100%);
+    border-radius: 50% 50% 42% 42% / 68% 68% 32% 32%;
+    filter: drop-shadow(0 0 12px rgba(255,160,40,.85));
+    transform: translateX(-50%);
+    transform-origin: 50% 100%;
+    animation: flicker .26s ease-in-out infinite alternate;
+    transition: opacity .35s ease, transform .35s ease;
+  }
+  @keyframes flicker {
+    from { transform: translateX(-50%) scale(1, 1); }
+    to   { transform: translateX(-50%) scale(1.12, .88); }
+  }
+  .candle.out .flame {
+    animation: none; opacity: 0;
+    transform: translateX(-50%) scale(.25) translateY(8px);
+  }
+
+  /* ---------- 气球 ---------- */
+  .balloon {
+    position: absolute;
+    border-radius: 50% 50% 50% 50% / 56% 56% 44% 44%;
+    background:
+      radial-gradient(circle at 32% 26%, rgba(255,255,255,.95) 0%, rgba(255,255,255,.22) 22%, rgba(255,255,255,0) 46%),
+      var(--c);
+    box-shadow: inset -8px -10px 18px rgba(0,0,0,.28);
+    animation-name: floatUp;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    will-change: transform;
+  }
+  .balloon::before {
+    content: ''; position: absolute; left: 50%; top: 100%;
+    transform: translate(-50%, -2px);
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 8px solid var(--c);
+  }
+  .balloon::after {
+    content: ''; position: absolute; left: 50%; top: 100%;
+    width: 1px; height: 90px; margin-top: 6px;
+    background: linear-gradient(to bottom, rgba(255,255,255,.45), rgba(255,255,255,0));
+  }
+  @keyframes floatUp {
+    0%   { transform: translate(0, 0) rotate(-6deg); opacity: 0; }
+    8%   { opacity: .95; }
+    50%  { transform: translate(26px, -72vh) rotate(6deg); }
+    92%  { opacity: .9; }
+    100% { transform: translate(-16px, -138vh) rotate(-6deg); opacity: 0; }
+  }
+
+  .wish-text { transition: opacity .8s ease, transform .8s cubic-bezier(.2,.8,.3,1.2); }
+</style>
+</head>
+
+<body class="bg-[#07030f] text-white antialiased selection:bg-pink-500/40">
+
+  <!-- ===== 背景 ===== -->
+  <div class="fixed inset-0 z-0 bg-[radial-gradient(ellipse_at_top,#2a1259_0%,#120a2a_45%,#05020e_100%)]"></div>
+  <div class="fixed -top-56 left-1/2 -translate-x-1/2 w-[900px] h-[900px] rounded-full bg-fuchsia-600/20 blur-[130px] pointer-events-none z-0"></div>
+  <div class="fixed -bottom-56 -left-40 w-[600px] h-[600px] rounded-full bg-cyan-500/10 blur-[130px] pointer-events-none z-0"></div>
+  <div class="fixed -bottom-40 -right-40 w-[600px] h-[600px] rounded-full bg-pink-500/10 blur-[130px] pointer-events-none z-0"></div>
+
+  <!-- ===== 气球层 ===== -->
+  <div id="balloons" class="fixed inset-0 z-10 overflow-hidden pointer-events-none"></div>
+
+  <!-- ===== 粒子 / 烟花画布 ===== -->
+  <canvas id="fx" class="fixed inset-0 z-40 pointer-events-none"></canvas>
+
+  <!-- ===== 主内容 ===== -->
+  <main class="relative z-20 min-h-screen w-full flex flex-col items-center justify-center gap-2 px-4 py-8">
+
+    <p class="text-[11px] md:text-sm tracking-[0.5em] text-pink-300/80 uppercase">Happy Birthday</p>
+
+    <!-- 标题 -->
+    <div id="titleWrap" class="relative">
+      <h1 class="font-title title-glow text-gradient text-[3.2rem] md:text-[5.5rem] leading-none text-center select-none">
+        生日快乐
+      </h1>
+    </div>
+
+    <!-- 名字 -->
+    <p class="text-[15px] md:text-xl text-pink-100/85 text-center">
+      亲爱的
+      <span id="name" contenteditable="true" spellcheck="false"
+        class="inline-block px-2 mx-1 rounded-lg border-b-2 border-dashed border-pink-400/60 text-pink-200 outline-none cursor-text transition
+               focus:bg-white/10 focus:border-pink-300">朋友</span>
+      ，愿你被世界温柔以待 ✨
+    </p>
+
+    <!-- ===== 蛋糕 ===== -->
+    <div id="cake"
+         class="relative isolate mt-3 cursor-pointer select-none transition-transform duration-300 hover:scale-[1.04] active:scale-95"
+         title="点击蛋糕吹蜡烛">
+      <!-- 蜡烛光晕 -->
+      <div id="cakeGlow" class="absolute -inset-10 rounded-full bg-amber-400/25 blur-3xl -z-10 transition-opacity duration-700"></div>
+
+      <!-- 蜡烛 -->
+      <div class="flex justify-center items-end gap-7 relative z-10 mb-[-6px]">
+        <div class="candle">
+          <div class="flame"></div><div class="wick"></div><div class="wax"></div>
+        </div>
+        <div class="candle">
+          <div class="flame"></div><div class="wick"></div><div class="wax"></div>
+        </div>
+        <div class="candle">
+          <div class="flame"></div><div class="wick"></div><div class="wax"></div>
+        </div>
+      </div>
+
+      <!-- 蛋糕主体 -->
+      <div class="relative w-[210px] md:w-[270px]">
+        <!-- 上层糖霜 -->
+        <div class="h-9 md:h-10 rounded-t-[24px] bg-gradient-to-b from-pink-50 via-pink-100 to-pink-200
+                    shadow-[inset_0_-6px_10px_rgba(0,0,0,0.05)]"></div>
+        <!-- 上层蛋糕体 -->
+        <div class="h-10 md:h-12 bg-gradient-to-b from-amber-100 via-amber-200 to-amber-300"></div>
+        <!-- 下层糖霜 -->
+        <div class="h-5 md:h-6 rounded-t-[18px] bg-gradient-to-b from-pink-100 to-pink-300 -mt-[2px]
+                    shadow-[inset_0_2px_4px_rgba(255,255,255,0.6)]"></div>
+        <!-- 下层蛋糕体 -->
+        <div class="h-16 md:h-20 rounded-b-[20px] bg-gradient-to-b from-rose-300 via-rose-400 to-rose-600
+                    shadow-[inset_0_-12px_22px_rgba(0,0,0,0.22)]"></div>
+        <!-- 盘子 -->
+        <div class="absolute left-1/2 -translate-x-1/2 -bottom-3 w-[118%] h-[12px] rounded-full
+                    bg-white/15 shadow-[0_8px_28px_rgba(255,180,220,0.18)]"></div>
+      </div>
+    </div>
+
+    <!-- 祝福语 -->
+    <p id="wish" class="wish-text h-7 mt-5 text-base md:text-lg text-amber-200/90 opacity-0"></p>
+
+    <!-- 按钮区 -->
+    <div class="flex flex-wrap items-center justify-center gap-3 mt-1">
+      <button id="btnBlow"
+        class="px-8 py-3 rounded-full font-medium text-white
+               bg-gradient-to-r from-pink-500 via-rose-500 to-fuchsia-500
+               shadow-lg shadow-pink-500/30 hover:shadow-pink-500/60 hover:scale-105
+               active:scale-95 transition-all duration-200">
+        🕯️ 吹蜡烛许愿
+      </button>
+
+      <button id="btnMusic"
+        class="px-6 py-3 rounded-full font-medium text-pink-100
+               bg-white/10 backdrop-blur border border-white/15
+               hover:bg-white/20 hover:scale-105 active:scale-95 transition-all duration-200">
+        🎵 播放生日歌
+      </button>
+    </div>
+
+    <p id="hint" class="text-[11px] md:text-xs text-white/35 text-center mt-1">
+      点击任意位置放烟花 · 点击名字可以修改寿星的名字哦
+    </p>
+  </main>
+
+<script>
+(function () {
+  'use strict';
+
+  /* =========================================================
+     1. 画布 & 粒子系统
+     ========================================================= */
+  const canvas = document.getElementById('fx');
+  const ctx = canvas.getContext('2d');
+  const DPR = Math.min(window.devicePixelRatio || 1, 2);
+
+  let W = 0, H = 0;
+  let stars = [];
+  const parts = [];
+
+  const COLORS = ['#ff477e', '#ffd166', '#06d6a0', '#4cc9f0', '#b388ff', '#ff9f1c', '#ffffff', '#ff8fab'];
+
+  function resize() {
+    W = window.innerWidth;
+    H = window.innerHeight;
+    canvas.width = Math.floor(W * DPR);
+    canvas.height = Math.floor(H * DPR);
+    canvas.style.width = W + 'px';
+    canvas.style.height = H + 'px';
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    buildStars();
+  }
+
+  function buildStars() {
+    stars = [];
+    const n = Math.min(170, Math.floor((W * H) / 11000));
+    for (let i = 0; i < n; i++) {
+      stars.push({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        r: Math.random() * 1.3 + 0.3,
+        a: Math.random() * Math.PI * 2,
+        s: Math.random() * 0.025 + 0.006
+      });
+    }
+  }
+
+  /* ---- 碎片（彩带） ---- */
+  function addConfetti(x, y, vx, vy, opt) {
+    opt = opt || {};
+    parts.push({
+      x: x, y: y,
+      vx: vx, vy: vy,
+      w: Math.random() * 9 + 5,
+      h: Math.random() * 6 + 3,
+      rot: Math.random() * Math.PI * 2,
+      vr: (Math.random() - 0.5) * 0.32,
+      color: COLORS[(Math.random() * COLORS.length) | 0],
+      life: 1,
+      decay: opt.decay || (0.004 + Math.random() * 0.004),
+      gravity: opt.gravity !== undefined ? opt.gravity : 0.2,
+      drag: opt.drag !== undefined ? opt.drag : 0.985,
+      shape: Math.random() < 0.28 ? 'circle' : 'rect',
+      glow: false
+    });
+  }
+
+  /* ---- 礼花喷射 ---- */
+  function burst(x, y, count, power) {
+    for (let i = 0; i < count; i++) {
+      const ang = -Math.PI / 2 + (Math.random() - 0.5) * 1.25;
+      const sp = power * (0.45 + Math.random() * 0.85);
+      addConfetti(
+        x + (Math.random() - 0.5) * 30,
+        y,
+        Math.cos(ang) * sp,
+        Math.sin(ang) * sp,
+        { gravity: 0.22, drag: 0.986, decay: 0.0032 + Math.random() * 0.003 }
+      );
+    }
+  }
+
+  /* ---- 烟花爆炸 ---- */
+  function explode(x, y) {
+    const hue = Math.random() * 360;
+    const count = 46 + ((Math.random() * 42) | 0);
+    for (let i = 0; i < count; i++) {
+      const ang = Math.random() * Math.PI * 2;
+      const sp = Math.pow(Math.random(), 0.55) * 7 + 0.8;
+      parts.push({
+        x: x, y: y,
+        vx: Math.cos(ang) * sp,
+        vy: Math.sin(ang) * sp,
+        w: 3, h: 3,
+        rot: 0, vr: 0,
+        color: 'hsl(' + (hue + (Math.random() * 60 - 30)) + ',100%,' + (56 + Math.random() * 22) + '%)',
+        life: 1,
+        decay: 0.013 + Math.random() * 0.013,
+        gravity: 0.065,
+        drag: 0.972,
+        shape: 'circle',
+        glow: true
+      });
+    }
+    // 中心闪光
+    parts.push({
+      x: x, y: y, vx: 0, vy: 0, w: 34, h: 34, rot: 0, vr: 0,
+      color: 'hsl(' + hue + ',100%,88%)', life: 1, decay: 0.07,
+      gravity: 0, drag: 1, shape: 'circle', glow: true
+    });
+  }
+
+  /* ---- 烛烟 ---- */
+  function smoke(el) {
+    const r = el.getBoundingClientRect();
+    for (let i = 0; i < 9; i++) {
+      parts.push({
+        x: r.left + r.width / 2 + (Math.random() - 0.5) * 5,
+        y: r.top + 6,
+        vx: (Math.random() - 0.5) * 0.7,
+        vy: -Math.random() * 1.4 - 0.5,
+        w: 8 + Math.random() * 8, h: 8 + Math.random() * 8,
+        rot: 0, vr: 0,
+        color: 'rgba(255,255,255,0.30)',
+        life: 1, decay: 0.011,
+        gravity: 0.008, drag: 0.99,
+        shape: 'circle', glow: false
+      });
+    }
+  }
+
+  /* ---- 天降彩带 ---- */
+  function rainConfetti() {
+    parts.push({
+      x: Math.random() * W,
+      y: -20,
+      vx: (Math.random() - 0.5) * 1.6,
+      vy: Math.random() * 1.6 + 1.2,
+      w: Math.random() * 9 + 5,
+      h: Math.random() * 6 + 3,
+      rot: Math.random() * Math.PI * 2,
+      vr: (Math.random() - 0.5) * 0.22,
+      color: COLORS[(Math.random() * COLORS.length) | 0],
+      life: 1,
+      decay: 0.0032,
+      gravity: 0.025,
+      drag: 0.995,
+      shape: Math.random() < 0.25 ? 'circle' : 'rect',
+      glow: false
+    });
+  }
+
+  setInterval(function () {
+    if (document.hidden) return;
+    for (let i = 0; i < 2; i++) rainConfetti();
+  }, 300);
+
+  /* ---- 渲染循环 ---- */
+  function loop() {
+    ctx.clearRect(0, 0, W, H);
+
+    // 星星
+    for (let i = 0; i < stars.length; i++) {
+      const s = stars[i];
+      s.a += s.s;
+      const alpha = 0.28 + (Math.sin(s.a) * 0.5 + 0.5) * 0.62;
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(255,255,255,' + alpha.toFixed(3) + ')';
+      ctx.fill();
+    }
+
+    // 粒子
+    for (let i = parts.length - 1; i >= 0; i--) {
+      const p = parts[i];
+      p.vy += p.gravity;
+      p.vx *= p.drag;
+      p.vy *= p.drag;
+      p.x += p.vx;
+      p.y += p.vy;
+      p.rot += p.vr;
+      p.life -= p.decay;
+
+      if (p.life <= 0 || p.y > H + 80 || p.y < -400 || p.x < -200 || p.x > W + 200) {
+        parts.splice(i, 1);
+        continue;
+      }
+
+      ctx.save();
+      ctx.globalAlpha = Math.max(p.life, 0);
+      if (p.glow) {
+        ctx.shadowBlur = 14;
+        ctx.shadowColor = p.color;
+      }
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+      ctx.fillStyle = p.color;
+      if (p.shape === 'circle') {
+        ctx.beginPath();
+        ctx.arc(0, 0, p.w / 2, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      }
+      ctx.restore();
+    }
+
+    requestAnimationFrame(loop);
+  }
+
+  resize();
+  window.addEventListener('resize', resize);
+  requestAnimationFrame(loop);
+
+  /* =========================================================
+     2. 气球
+     ========================================================= */
+  (function makeBalloons() {
+    const wrap = document.getElementById('balloons');
+    const palette = ['#ff5d8f', '#ffd166', '#4cc9f0', '#b388ff', '#06d6a0', '#ff9770', '#ff8fab'];
+    const total = window.innerWidth < 640 ? 8 : 13;
+    for (let i = 0; i < total; i++) {
+      const b = document.createElement('div');
+      const size = 42 + Math.random() * 40;
+      b.className = 'balloon';
+      b.style.setProperty('--c', palette[i % palette.length]);
+      b.style.width = size + 'px';
+      b.style.height = size * 1.22 + 'px';
+      b.style.left = (Math.random() * 96) + '%';
+      b.style.bottom = '-' + (140 + Math.random() * 60) + 'px';
+      b.style.animationDuration = (14 + Math.random() * 14) + 's';
+      b.style.animationDelay = (-Math.random() * 22) + 's';
+      b.style.opacity = 0.75 + Math.random() * 0.25;
+      wrap.appendChild(b);
+    }
+  })();
+
+  /* =========================================================
+     3. 交互逻辑
+     ========================================================= */
+  const cakeGlow = document.getElementById('cakeGlow');
+  const btnBlow = document.getElementById('btnBlow');
+  const btnMusic = document.getElementById('btnMusic');
+  const hint = document.getElementById('hint');
+  const wishEl = document.getElementById('wish');
+  const nameEl = document.getElementById('name');
+  const cake = document.getElementById('cake');
+  const titleWrap = document.getElementById('titleWrap');
+
+  let blown = false;
+
+  const WISHES = [
+    '愿你岁岁平安，年年有今日 🌸',
+    '愿你想要的都拥有，得不到的都释怀 ✨',
+    '愿你眼中有光，心中有爱，未来可期 🌈',
+    '愿你被这个世界温柔相待 🎁',
+    '愿所有的美好，都如期而至 🎂',
+    '愿你笑口常开，万事顺意 🥳',
+    '愿你三冬暖，愿你春不寒 ☀️'
+  ];
+
+  /* ---- 显示随机祝福 ---- */
+  function showWish() {
+    wishEl.style.opacity = 0;
+    wishEl.style.transform = 'translateY(8px)';
+    setTimeout(function () {
+      wishEl.textContent = WISHES[(Math.random() * WISHES.length) | 0];
+      wishEl.style.opacity = 1;
+      wishEl.style.transform = 'translateY(0)';
+    }, 420);
+  }
+
+  /* ---- 标题弹跳 ---- */
+  function popTitle() {
+    titleWrap.style.animation = 'none';
+    void titleWrap.offsetWidth;
+    titleWrap.style.animation = 'popIn .85s cubic-bezier(.2,.8,.3,1.35)';
+  }
+
+  /* ---- 大庆祝 ---- */
+  function celebrate() {
+    popTitle();
+
+    // 底部三股礼花
+    burst(W * 0.5, H * 0.92, 110, 17);
+    setTimeout(function () { burst(W * 0.08, H * 0.95, 75, 19); }, 130);
+    setTimeout(function () { burst(W * 0.92, H * 0.95, 75, 19); }, 260);
+    setTimeout(function () { burst(W * 0.5, H * 0.8, 90, 15); }, 420);
+
+    // 连续烟花
+    let n = 0;
+    (function fire() {
+      if (n >= 11) return;
+      n++;
+      explode(W * (0.12 + Math.random() * 0.76), H * (0.10 + Math.random() * 0.42));
+      setTimeout(fire, 300 + Math.random() * 180);
+    })();
+
+    showWish();
+  }
+
+  /* ---- 吹蜡烛 ---- */
+  function blowCandles() {
+    if (blown) return;
+    blown = true;
+
+    const candles = Array.prototype.slice.call(document.querySelectorAll('.candle'));
+    candles.forEach(function (c, i) {
+      setTimeout(function () {
+        c.classList.add('out');
+        smoke(c);
+      }, i * 190);
+    });
+
+    cakeGlow.style.opacity = '0';
+    hint.textContent = '愿望已经悄悄记下啦～ 🎉';
+    btnBlow.textContent = '✨ 再许一次愿';
+
+    setTimeout(celebrate, 950);
+  }
+
+  /* ---- 重新点燃 ---- */
+  function relight() {
+    blown = false;
+    document.querySelectorAll('.candle').forEach(function (c) {
+      c.classList.remove('out');
+    });
+    cakeGlow.style.opacity = '1';
+    btnBlow.textContent = '🕯️ 吹蜡烛许愿';
+    hint.textContent = '点击任意位置放烟花 · 点击名字可以修改寿星的名字哦';
+  }
+
+  cake.addEventListener('click', blowCandles);
+
+  btnBlow.addEventListener('click', function (e) {
+    e.stopPropagation();
+    if (!blown) blowCandles();
+    else relight();
+  });
+
+  /* ---- 点击空白处放烟花 ---- */
+  window.addEventListener('pointerdown', function (e) {
+    if (e.target.closest('button, #cake, #name, input, a')) return;
+    explode(e.clientX, e.clientY);
+    // 少量彩带
+    for (let i = 0; i < 12; i++) {
+      const ang = Math.random() * Math.PI * 2;
+      const sp = Math.random() * 6 + 2;
+      addConfetti(e.clientX, e.clientY, Math.cos(ang) * sp, Math.sin(ang) * sp, {
+        gravity: 0.16, drag: 0.97, decay: 0.008
+      });
+    }
+  });
+
+  /* =========================================================
+     4. 生日歌（Web Audio 合成）
+     ========================================================= */
+  const NOTES = {
+    G4: 392.00, A4: 440.00, B4: 493.88,
+    C5: 523.25, D5: 587.33, E5: 659.25,
+    F5: 698.46, G5: 783.99
+  };
+
+  const MELODY = [
+    ['G4', 0.75], ['G4', 0.25], ['A4', 1], ['G4', 1], ['C5', 1], ['B4', 2],
+    ['G4', 0.75], ['G4', 0.25], ['A4', 1], ['G4', 1], ['D5', 1], ['C5', 2],
+    ['G4', 0.75], ['G4', 0.25], ['G5', 1], ['E5', 1], ['C5', 1], ['B4', 1], ['A4', 1],
+    ['F5', 0.75], ['F5', 0.25], ['E5', 1], ['C5', 1], ['D5', 1], ['C5', 2]
+  ];
+
+  let audioCtx = null;
+  let musicOn = false;
+  let musicTimer = null;
+
+  function ensureAudio() {
+    if (!audioCtx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      audioCtx = new AC();
+    }
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+  }
+
+  function playNote(freq, time, dur) {
+    // 主音
+    const g = audioCtx.createGain();
+    g.connect(audioCtx.destination);
+    g.gain.setValueAtTime(0.0001, time);
+    g.gain.exponentialRampToValueAtTime(0.17, time + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, time + dur);
+
+    const o1 = audioCtx.createOscillator();
+    o1.type = 'sine';
+    o1.frequency.value = freq;
+    o1.connect(g);
+    o1.start(time);
+    o1.stop(time + dur + 0.08);
+
+    // 泛音
+    const g2 = audioCtx.createGain();
+    g2.gain.value = 0.22;
+    g2.connect(g);
+
+    const o2 = audioCtx.createOscillator();
+    o2.type = 'triangle';
+    o2.frequency.value = freq * 2;
+    o2.connect(g2);
+    o2.start(time);
+    o2.stop(time + dur + 0.08);
+  }
+
+  function melodyLoop() {
+    if (!musicOn) return;
+    const beat = 0.42;
+    let t = audioCtx.currentTime + 0.15;
+    let total = 0;
+
+    for (let i = 0; i < MELODY.length; i++) {
+      const note = MELODY[i][0];
+      const beats = MELODY[i][1];
+      const dur = beats * beat;
+      playNote(NOTES[note], t, dur * 0.88);
+      t += dur;
+      total += dur;
+    }
+
+    musicTimer = setTimeout(melodyLoop, (total + 1.6) * 1000);
+  }
+
+  btnMusic.addEventListener('click', function (e) {
+    e.stopPropagation();
+    ensureAudio();
+
+    if (!musicOn) {
+      musicOn = true;
+      btnMusic.textContent = '⏸️ 暂停生日歌';
+      melodyLoop();
+    } else {
+      musicOn = false;
+      btnMusic.textContent = '🎵 播放生日歌';
+      clearTimeout(musicTimer);
+      // 直接关闭，下次会重新播放
+    }
+  });
+
+  /* =========================================================
+     5. 其他小细节
+     ========================================================= */
+  // 名字输入限制
+  nameEl.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      nameEl.blur();
+    }
+  });
+  nameEl.addEventListener('blur', function () {
+    if (!nameEl.textContent.trim()) {
+      nameEl.textContent = '朋友';
+    }
+  });
+
+  // 开场：自动撒一波彩带
+  setTimeout(function () {
+    burst(W * 0.5, H * 1.02, 70, 16);
+    explode(W * 0.28, H * 0.25);
+    explode(W * 0.74, H * 0.3);
+    popTitle();
+  }, 500);
+
+})();
+</script>
+</body>
+</html>
